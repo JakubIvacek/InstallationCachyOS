@@ -29,5 +29,5 @@ A step-by-step guide for installing CachyOS (Arch-based, performance-optimized) 
 
 ## Files
 
-- [cachyos-install-guide.md](cachyos-install-guide.md) — full guide (Markdown)
-- [cachyos-install-guide.md.pdf](cachyos-install-guide.md.pdf) — PDF version
+- [cachyos_install_guide_gaming.md](cachyos_install_guide_gaming.md) — full guide (Markdown)
+- [cachyos_install_guide_gaming.pdf](cachyos_install_guide_gaming.pdf) — PDF version

@@ -162,6 +162,8 @@ sudo pacman -S corectrl
 ```
 ⚠️ **Run it WITHOUT `sudo`** — just `corectrl`. It requests root rights internally via a polkit dialog (enter your normal password) only for operations that need it. Running with `sudo` throws cosmetic errors about `.cache`/`/tmp/CoreCtrl.log`.
 
+<img src="assets/corectrl.png" alt="CoreCtrl global profile: fan curve, power limit, voltage/GPU/memory offsets" width="500">
+
 Sensors in the terminal (quick check):
 ```bash
 sudo pacman -S lm_sensors
@@ -191,6 +193,15 @@ sudo pacman -S gamemode lib32-gamemode mangohud
   systemctl status fstrim.timer
   ```
 - CachyOS Hello → **Apps/Tweaks** — prebuilt gaming optimizations (kernel parameters). Look through them, but don't change anything blindly.
+- **btop** — terminal system monitor (CPU/RAM/disk/network/process list, all live, with graphs). Nicer replacement for `top`/`htop`:
+  ```bash
+  sudo pacman -S btop
+  btop
+  ```
+  GPU box (temp/usage/vram) doesn't show by default — press the **options** menu (`esc` or the gear, top right) → **Shown boxes** → add **gpu0** to the list (alongside `cpu mem net proc`).
+
+  <img src="assets/BTOP.png" alt="btop with cpu/gpu0/mem/net/proc boxes" width="500">
+
 
 ---
 
@@ -342,4 +353,5 @@ sudo pacman -S openrgb
 
 # Bonus
 sudo pacman -S gamemode lib32-gamemode mangohud
+sudo pacman -S btop
 ```

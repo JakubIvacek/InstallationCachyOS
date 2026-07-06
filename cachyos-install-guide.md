@@ -53,22 +53,36 @@ Calamares walks you through these steps:
 1. **Welcome** — language (English or your locale) → Next
 2. **Location** — time zone (auto-detected) → Next
 3. **Keyboard** — layout (most people stay on **US**) → Next
-4. **Partitions** — ⚠️ **the most important step.** Calamares usually offers these options:
+4. **Partitions** — ⚠️ **the most important step, and the one that trips people up most.** Read this whole section before clicking anything here.
+
+   **If you want dual-boot (Linux + Windows), do this first — before you even open the installer:**
+
+   1. **Check Windows is in UEFI mode** (not "Legacy"/"MBR"). Open `msinfo32` (Start menu → search "System Information") → check **BIOS Mode**. It must say **UEFI**. If it says **Legacy**, dual-boot with CachyOS gets much harder (different partition table types can't coexist) — this is the #1 cause of dual-boot installs failing halfway through or not showing Windows in the boot menu afterward. If you see Legacy, that's a separate, longer fix (MBR→GPT conversion) — ask before proceeding.
+   2. **Shrink the Windows partition** to free up space for Linux:
+      - Open **Disk Management** (right-click Start → "Disk Management")
+      - Right-click your **C:** partition → **Shrink Volume…**
+      - Windows calculates a max shrink size — enter how much to free up **in MB** (e.g. `100000` = ~100 GB) and click **Shrink**
+      - The freed space shows as **"Unallocated"** — leave it unallocated, don't format it in Windows. Calamares will create Linux's partitions there.
+   3. **Disable Fast Startup** — see the note in step 2 above (BIOS/boot section). Do this now, still inside Windows.
+
+   Once that's done (or if you're not dual-booting), reboot to the USB and Calamares will show these options:
 
    **a) Erase disk** (full Linux) — wipes the whole drive and installs only Linux. Simplest if you don't need Windows.
 
-   **b) Install alongside** (dual-boot) — installs Linux next to the existing Windows in free space. Calamares shows a slider to split space between the two systems. The bootloader (GRUB/Limine) then shows a menu at startup to pick the OS. *Requires:* Windows already installed on the disk with free space available (or you shrank the C: partition beforehand via Disk Management in Windows).
+   **b) Install alongside** (dual-boot) — installs Linux into the free/unallocated space next to the existing Windows. Calamares shows a slider to split that space between the two systems. The bootloader (Limine/GRUB) then shows a menu at startup to pick the OS. *Requires:* Windows already installed **and** free/unallocated space present (the shrink you did above). If Calamares doesn't offer this option, it usually means there's no unallocated space yet — go back and shrink the C: partition first.
 
-   **c) Replace a partition** — overwrites just one specific partition with Linux, leaving the rest of the disk (including Windows) intact. Handy if you have a dedicated partition prepared for Linux.
+   **c) Replace a partition** — overwrites just one *specific existing partition* with Linux, leaving the rest of the disk (including Windows) intact. Different from (b): here you're reusing a partition that already exists (e.g. an old Linux install, or one you manually created as empty/unformatted space in Disk Management), rather than raw unallocated space. Handy if you already have a dedicated partition prepared.
 
-   **d) Manual partitioning** — full control (your own `/`, `/boot/efi`, swap, `/home`). Only if you know what you're doing.
+   **d) Manual partitioning** — full control: you create/assign each partition yourself (`/`, `/boot/efi`, swap, `/home`). Needed for advanced layouts (e.g. separate `/home`, custom LUKS encryption). Most people don't need this — options (a)/(b)/(c) cover the common cases.
 
    Common settings (for most cases):
    - Swap → **"swap (with hibernate)"**
    - Filesystem → **Btrfs** (for snapshots — lets you roll back before a broken update)
-   - **Always verify the target disk/partition is the right one** (by model and size), so you don't accidentally overwrite the wrong drive.
+   - **Always verify the target disk/partition is the right one** (by model and size, shown in the list), so you don't accidentally overwrite the wrong drive — this matters most with multiple drives (e.g. NVMe + a second SSD/HDD).
 
-   > **Note on dual-boot:** ideally install **Windows first** and Linux second — the Linux installer sets up GRUB, which auto-detects Windows. If you install Linux on a machine where Windows doesn't exist yet but you plan to add it later, it's more painful the other way around (Windows overwrites the bootloader and you have to repair it). **512 GB+** of disk is comfortable so both systems have room.
+   > **Don't panic at all the fields.** Whichever option you pick, Calamares' partition screen shows a lot of dropdowns and details (partition table type, flags, label, mount options...). For (a), (b), and (c) you don't need to touch most of it — Calamares fills it in automatically; you only choose the size split (for b) and the two settings above (swap, filesystem). Only **(d) Manual partitioning** requires you to fill in every field yourself, and even there the only ones that matter are: **mount point** (`/`, `/boot/efi`, `swap`, optionally `/home`), **size**, and **filesystem type**. Leave flags/labels on their defaults unless you specifically know you need to change them.
+
+   > **Note on install order:** ideally install **Windows first** and Linux second — the Linux installer sets up the bootloader, which auto-detects Windows and adds it to the boot menu. Doing it the other way around means Windows will likely overwrite the bootloader during its own updates, and you'll have to repair Limine/GRUB afterward. **512 GB+** of total disk is comfortable so both systems have room to breathe.
 
 5. **Users** — name, user, password (you can tick "use same password for admin")
 6. **Bootloader** — **Limine** (the default, actively developed and tested by CachyOS; GRUB is also fine if you want more documentation to fall back on)
